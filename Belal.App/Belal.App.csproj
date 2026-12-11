@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Belal.Core\Belal.Core.csproj" />
+    <ProjectReference Include="..\Belal.Services\Belal.Services.csproj" />
+    <ProjectReference Include="..\Belal.Models\Belal.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\belal.ico" />
+    <None Remove="Assets\Runtime\**" />
+    <Content Include="Assets\Runtime\belal-core.exe"
+             Link="core\belal-core.exe"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\Runtime\WinDivert.dll"
+             Link="core\WinDivert.dll"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\Runtime\WinDivert64.sys"
+             Link="core\WinDivert64.sys"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\Runtime\licenses\**"
+             Link="core\licenses\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>Belal</AssemblyName>
+    <RootNamespace>Belal.App</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Product>Belal</Product>
+    <AssemblyTitle>Belal</AssemblyTitle>
+    <Authors>Divyanshu Singh</Authors>
+    <Company>Divyanshu Singh</Company>
+    <Description>Belal Windows DPI circumvention control center</Description>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0</InformationalVersion>
+    <ApplicationIcon>Assets\belal.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>
+

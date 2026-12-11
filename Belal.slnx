@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Belal.App/Belal.App.csproj" />
+  <Project Path="Belal.Core/Belal.Core.csproj" />
+  <Project Path="Belal.Models/Belal.Models.csproj" />
+  <Project Path="Belal.Services/Belal.Services.csproj" />
+</Solution>

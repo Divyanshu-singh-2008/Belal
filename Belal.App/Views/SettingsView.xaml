@@ -1,0 +1,144 @@
+<UserControl x:Class="Belal.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:Belal.App.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header with Back Button -->
+        <Grid Grid.Row="0" Margin="24,12,24,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="BackButton"
+                    Grid.Column="0"
+                    Style="{StaticResource BelalGlassIconButtonStyle}"
+                    ToolTip="Back"
+                    Click="BackButton_Click">
+                <ui:SymbolIcon Symbol="ArrowLeft24" FontSize="18" />
+            </Button>
+
+            <TextBlock Grid.Column="1"
+                       Text="Settings"
+                       Style="{StaticResource BelalPageTitleStyle}"
+                       VerticalAlignment="Center"
+                       Margin="14,0,0,0" />
+        </Grid>
+
+        <!-- Scrollable Glass Sections -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="24,0,24,24">
+            <StackPanel>
+
+                <!-- 1. Default Mode -->
+                <TextBlock Text="DEFAULT MODE"
+                           Style="{StaticResource BelalSectionLabelStyle}"
+                           Margin="4,0,0,8" />
+                <controls:GlassPanel PanelCornerRadius="20" PanelPadding="14">
+                    <StackPanel>
+                        <RadioButton x:Name="Mode5Radio"
+                                     GroupName="DefaultModeGroup"
+                                     Style="{StaticResource BelalModeOptionRadioStyle}"
+                                     Checked="DefaultModeRadio_Checked"
+                                     Tag="-5"
+                                     Margin="0,0,0,8">
+                            <TextBlock Text="India, Indian universities, and local networks"
+                                       Style="{StaticResource BelalBodyStyle}"
+                                       FontWeight="SemiBold" />
+                        </RadioButton>
+
+                        <RadioButton x:Name="Mode9Radio"
+                                     GroupName="DefaultModeGroup"
+                                     Style="{StaticResource BelalModeOptionRadioStyle}"
+                                     Checked="DefaultModeRadio_Checked"
+                                     Tag="-9">
+                            <TextBlock Text="International"
+                                       Style="{StaticResource BelalBodyStyle}"
+                                       FontWeight="SemiBold" />
+                        </RadioButton>
+                    </StackPanel>
+                </controls:GlassPanel>
+
+                <!-- 2. Privacy -->
+                <TextBlock Text="PRIVACY"
+                           Style="{StaticResource BelalSectionLabelStyle}"
+                           Margin="4,16,0,8" />
+                <controls:GlassPanel PanelCornerRadius="20" PanelPadding="16">
+                    <TextBlock Text="Belal collects no personal data. No telemetry, analytics, tracking, accounts, or ads. Belal is open source, and its code is publicly available for anyone to inspect. Your settings stay on your device."
+                               Style="{StaticResource BelalCaptionStyle}"
+                               Foreground="{StaticResource BelalTextSecondaryBrush}" />
+                </controls:GlassPanel>
+
+                <!-- 3. About / Contact -->
+                <TextBlock Text="ABOUT / CONTACT"
+                           Style="{StaticResource BelalSectionLabelStyle}"
+                           Margin="4,16,0,8" />
+                <controls:GlassPanel PanelCornerRadius="20" PanelPadding="16">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="Belal"
+                                       Style="{StaticResource BelalBodyStyle}"
+                                       FontWeight="SemiBold" />
+                            <TextBlock x:Name="VersionText"
+                                       Grid.Column="1"
+                                       Text="Version"
+                                       Style="{StaticResource BelalCaptionStyle}" />
+                        </Grid>
+
+                        <TextBlock Text="Your internet, without boundaries."
+                                   Style="{StaticResource BelalSecondaryStyle}"
+                                   Margin="0,3,0,0" />
+
+                        <TextBlock Text="Free and open-source. Repository: coming soon."
+                                   Style="{StaticResource BelalCaptionStyle}"
+                                   Margin="0,8,0,0" />
+
+                        <TextBlock Text="Not a VPN. Belal does not encrypt traffic, hide your IP address, or provide anonymity."
+                                   Style="{StaticResource BelalCaptionStyle}"
+                                   Margin="0,6,0,0" />
+
+                        <TextBlock Text="Built on GoodbyeDPI by ValdikSS and the WinDivert driver."
+                                   Style="{StaticResource BelalCaptionStyle}"
+                                   Margin="0,8,0,0" />
+
+                        <TextBlock Text="Licenses (Apache-2.0 and LGPL-3.0 / GPL-2.0 / MPL-2.0) are included in the application folder."
+                                   Style="{StaticResource BelalCaptionStyle}"
+                                   Margin="0,2,0,0" />
+
+                        <Border Height="1"
+                                Background="{StaticResource BelalGlassDividerBrush}"
+                                Margin="0,12" />
+
+                        <TextBlock Text="Made by Samosa"
+                                   Style="{StaticResource BelalBodyStyle}"
+                                   FontWeight="Medium" />
+
+                        <TextBlock Style="{StaticResource BelalCaptionStyle}"
+                                   Margin="0,4,0,0">
+                            <Run Text="For any problems, contact: " />
+                            <Hyperlink NavigateUri="mailto:projectbelal@proton.me"
+                                       RequestNavigate="EmailLink_RequestNavigate"
+                                       Foreground="{StaticResource BelalAccentBrush}">
+                                <Run Text="projectbelal@proton.me" />
+                            </Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </controls:GlassPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

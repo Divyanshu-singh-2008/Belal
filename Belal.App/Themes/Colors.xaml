@@ -1,0 +1,98 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    mc:Ignorable="po">
+
+    <!-- Backdrop & Ambient Glows -->
+    <Color x:Key="BelalFallbackBgColor">#0B1015</Color>
+    <SolidColorBrush x:Key="BelalFallbackBgBrush" Color="{StaticResource BelalFallbackBgColor}" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalAmbientTintBrush" Color="#B80B1015" po:Freeze="True" />
+
+    <!-- Typography -->
+    <Color x:Key="BelalTextPrimaryColor">#F2F5F8</Color>
+    <Color x:Key="BelalTextSecondaryColor">#9AA7B4</Color>
+    <Color x:Key="BelalTextMutedColor">#6C7A88</Color>
+
+    <SolidColorBrush x:Key="BelalTextPrimaryBrush" Color="{StaticResource BelalTextPrimaryColor}" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalTextSecondaryBrush" Color="{StaticResource BelalTextSecondaryColor}" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalTextMutedBrush" Color="{StaticResource BelalTextMutedColor}" po:Freeze="True" />
+
+    <!-- Accent & Semantic Colors (used sparingly) -->
+    <Color x:Key="BelalAccentColor">#35C98A</Color>
+    <SolidColorBrush x:Key="BelalAccentBrush" Color="{StaticResource BelalAccentColor}" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalAccentGlowRingBrush" Color="#4035C98A" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalAccentOuterRingBrush" Color="#1F35C98A" po:Freeze="True" />
+
+    <SolidColorBrush x:Key="BelalErrorTextBrush" Color="#F28B8F" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalErrorBorderBrush" Color="#70E56B6F" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalWarningTextBrush" Color="#E6B85C" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalWarningBorderBrush" Color="#4DE6B85C" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalWarningBgBrush" Color="#18E6B85C" po:Freeze="True" />
+
+    <!-- Frozen Glass Fill & Border Gradients -->
+    <LinearGradientBrush x:Key="BelalGlassFillBrush" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#1AFFFFFF" Offset="0" />
+        <GradientStop Color="#08FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BelalGlassFillHoverBrush" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#24FFFFFF" Offset="0" />
+        <GradientStop Color="#10FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BelalGlassSheetFillBrush" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#1EFFFFFF" Offset="0" />
+        <GradientStop Color="#0AFFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BelalGlassBorderBrush" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Color="#38FFFFFF" Offset="0" />
+        <GradientStop Color="#0AFFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BelalGlassBorderHoverBrush" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Color="#54FFFFFF" Offset="0" />
+        <GradientStop Color="#18FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BelalGlassTopHighlightBrush" StartPoint="0,0" EndPoint="1,0" po:Freeze="True">
+        <GradientStop Color="#00FFFFFF" Offset="0" />
+        <GradientStop Color="#24FFFFFF" Offset="0.2" />
+        <GradientStop Color="#24FFFFFF" Offset="0.8" />
+        <GradientStop Color="#00FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BelalGlassChipBgBrush" Color="#12FFFFFF" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalGlassChipBorderBrush" Color="#20FFFFFF" po:Freeze="True" />
+    <SolidColorBrush x:Key="BelalGlassDividerBrush" Color="#18FFFFFF" po:Freeze="True" />
+
+    <!-- Power Button State Fills & Borders -->
+    <LinearGradientBrush x:Key="BelalPowerRunningFillBrush" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#3035C98A" Offset="0" />
+        <GradientStop Color="#121A3229" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BelalPowerRunningBorderBrush" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Color="#7A35C98A" Offset="0" />
+        <GradientStop Color="#1E35C98A" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BelalPowerErrorFillBrush" StartPoint="0,0" EndPoint="0,1" po:Freeze="True">
+        <GradientStop Color="#24D9534F" Offset="0" />
+        <GradientStop Color="#0CD9534F" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BelalPowerErrorBorderBrush" StartPoint="0,0" EndPoint="1,1" po:Freeze="True">
+        <GradientStop Color="#70E56B6F" Offset="0" />
+        <GradientStop Color="#22E56B6F" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- ToggleSwitch Liquid-Glass Accent Overrides -->
+    <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#35C98A" po:Freeze="True" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#42D697" po:Freeze="True" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#2AA872" po:Freeze="True" />
+    <SolidColorBrush x:Key="ToggleSwitchStrokeOn" Color="#35C98A" po:Freeze="True" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#071B12" po:Freeze="True" />
+
+</ResourceDictionary>

@@ -1,0 +1,19 @@
+<UserControl x:Class="Belal.App.Controls.StatusText"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel HorizontalAlignment="Center">
+        <TextBlock x:Name="PrimaryStatusBlock"
+                   Text="Stopped"
+                   Style="{StaticResource BelalStatusHeadlineStyle}"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+        <TextBlock x:Name="SecondaryStatusBlock"
+                   Text="Belal is not running"
+                   Style="{StaticResource BelalSecondaryStyle}"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center"
+                   MaxWidth="340"
+                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                   Margin="0,4,0,0" />
+    </StackPanel>
+</UserControl>

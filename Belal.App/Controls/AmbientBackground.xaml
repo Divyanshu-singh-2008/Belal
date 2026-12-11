@@ -1,0 +1,75 @@
+<UserControl x:Class="Belal.App.Controls.AmbientBackground"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+             mc:Ignorable="po"
+             IsHitTestVisible="False">
+    <UserControl.Resources>
+        <!-- Static Soft Radial Glows (No BlurEffect) -->
+        <RadialGradientBrush x:Key="TealAmbientGlow" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5" po:Freeze="True">
+            <GradientStop Color="#590F3D36" Offset="0" />
+            <GradientStop Color="#240F3D36" Offset="0.45" />
+            <GradientStop Color="#000F3D36" Offset="1" />
+        </RadialGradientBrush>
+
+        <RadialGradientBrush x:Key="IndigoAmbientGlow" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5" po:Freeze="True">
+            <GradientStop Color="#401B2250" Offset="0" />
+            <GradientStop Color="#1A1B2250" Offset="0.48" />
+            <GradientStop Color="#001B2250" Offset="1" />
+        </RadialGradientBrush>
+
+        <RadialGradientBrush x:Key="EmeraldAmbientGlow" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5" po:Freeze="True">
+            <GradientStop Color="#1A35C98A" Offset="0" />
+            <GradientStop Color="#0935C98A" Offset="0.45" />
+            <GradientStop Color="#0035C98A" Offset="1" />
+        </RadialGradientBrush>
+
+        <!-- Subtle ~3.5% Opacity Micro Dot-Grid -->
+        <DrawingBrush x:Key="SubtleDotGridBrush"
+                      TileMode="Tile"
+                      Viewport="0,0,22,22"
+                      ViewportUnits="Absolute"
+                      po:Freeze="True">
+            <DrawingBrush.Drawing>
+                <GeometryDrawing Brush="#09FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="1,1" RadiusX="0.65" RadiusY="0.65" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+    </UserControl.Resources>
+
+    <Grid ClipToBounds="True">
+        <!-- Deep Obsidian Tinted Veil Over Backdrop -->
+        <Rectangle Fill="{StaticResource BelalAmbientTintBrush}" />
+
+        <!-- Top-Left Off-Center Deep Teal Glow -->
+        <Ellipse Width="440"
+                 Height="440"
+                 Fill="{StaticResource TealAmbientGlow}"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Top"
+                 Margin="-140,-100,0,0" />
+
+        <!-- Mid-Right Off-Center Indigo Glow -->
+        <Ellipse Width="420"
+                 Height="460"
+                 Fill="{StaticResource IndigoAmbientGlow}"
+                 HorizontalAlignment="Right"
+                 VerticalAlignment="Center"
+                 Margin="0,30,-150,0" />
+
+        <!-- Lower Faint Emerald Glow -->
+        <Ellipse Width="340"
+                 Height="320"
+                 Fill="{StaticResource EmeraldAmbientGlow}"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Bottom"
+                 Margin="20,0,0,-80" />
+
+        <!-- Faint Dot-Grid Texture -->
+        <Rectangle Fill="{StaticResource SubtleDotGridBrush}" />
+    </Grid>
+</UserControl>

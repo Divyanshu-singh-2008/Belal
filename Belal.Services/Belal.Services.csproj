@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Belal.Core\Belal.Core.csproj" />
+    <ProjectReference Include="..\Belal.Models\Belal.Models.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Belal.Services</AssemblyName>
+    <RootNamespace>Belal.Services</RootNamespace>
+    <Product>Belal</Product>
+    <Authors>Samosa</Authors>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

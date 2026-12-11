@@ -1,0 +1,18 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+publish/
+dist/
+.git/
+*.user
+*.suo
+*.pdb
+*.log
+Thumbs.db
+
+# Bundled runtime binaries (distribute separately)
+Belal.App/Assets/Runtime/*.exe
+Belal.App/Assets/Runtime/*.dll
+Belal.App/Assets/Runtime/*.sys

@@ -1,0 +1,71 @@
+<ui:FluentWindow x:Class="Belal.App.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:controls="clr-namespace:Belal.App.Controls"
+                 xmlns:views="clr-namespace:Belal.App.Views"
+                 Title="Belal"
+                 Width="420"
+                 Height="640"
+                 MinWidth="400"
+                 MinHeight="560"
+                 ResizeMode="CanResize"
+                 WindowState="Normal"
+                 WindowStartupLocation="CenterScreen"
+                 WindowCornerPreference="Round"
+                 WindowBackdropType="Mica"
+                 Background="Transparent"
+                 Foreground="{StaticResource BelalTextPrimaryBrush}"
+                 ExtendsContentIntoTitleBar="True">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="38" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Static Liquid-Glass Ambient Glows (No BlurEffect) -->
+        <controls:AmbientBackground Grid.Row="0" Grid.RowSpan="2" />
+
+        <!-- Minimal Custom Dark Title Bar -->
+        <ui:TitleBar x:Name="AppTitleBar"
+                     Grid.Row="0"
+                     Height="38"
+                     ApplicationTheme="Dark"
+                     ShowMaximize="False"
+                     ShowMinimize="True"
+                     ShowClose="True"
+                     Background="Transparent"
+                     ButtonsForeground="{StaticResource BelalTextSecondaryBrush}">
+            <ui:TitleBar.Header>
+                <TextBlock Text="Belal"
+                           FontFamily="{StaticResource BelalTextFont}"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource BelalTextPrimaryBrush}"
+                           Margin="16,0,0,0"
+                           VerticalAlignment="Center" />
+            </ui:TitleBar.Header>
+        </ui:TitleBar>
+
+        <!-- Animated View Stack -->
+        <Grid Grid.Row="1" ClipToBounds="True">
+            <Grid x:Name="MainViewContainer" RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="MainViewTransform" Y="0" />
+                </Grid.RenderTransform>
+                <views:MainView x:Name="HeroMainView" />
+            </Grid>
+
+            <Grid x:Name="SettingsViewContainer"
+                  Visibility="Collapsed"
+                  Opacity="0"
+                  RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="SettingsViewTransform" Y="12" />
+                </Grid.RenderTransform>
+                <views:SettingsView x:Name="AppSettingsView" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>
